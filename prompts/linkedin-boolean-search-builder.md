@@ -2,6 +2,12 @@
 
 Build practical LinkedIn people-search queries from a job posting, hiring notes, candidate description, or target profile. The automation clarifies the sourcing target first, then produces ready-to-use Boolean searches and LinkedIn filters.
 
+## Table of Contents
+
+- [What This Does](#what-this-does)
+- [How It Works](#how-it-works)
+- [Prompt](#prompt)
+
 ## What This Does
 
 **Use when:** A recruiter needs LinkedIn people-search queries from a job posting, hiring notes, candidate description, or target profile.
@@ -14,6 +20,20 @@ Build practical LinkedIn people-search queries from a job posting, hiring notes,
 - Understands regular LinkedIn's operator limits.
 - Keeps location and company criteria in filters when possible.
 - Splits different sourcing angles into separate practical queries.
+
+## How It Works
+
+```mermaid
+flowchart LR
+    A["Job posting, notes,<br/>or target profile"] --> B["Identify the<br/>sourcing target"]
+    B --> C["Extract titles,<br/>skills, and filters"]
+    C --> D{"Target clear<br/>enough?"}
+    D -- No --> E["Ask 1-2 clarifying<br/>questions"]
+    E --> B
+    D -- Yes --> F["Build regular<br/>LinkedIn searches"]
+    F --> G["Build Recruiter<br/>searches if useful"]
+    G --> H["Return searches<br/>and filters"]
+```
 
 ## Prompt
 

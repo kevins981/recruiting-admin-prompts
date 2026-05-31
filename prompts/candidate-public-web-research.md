@@ -2,6 +2,12 @@
 
 Find concise, public, professionally relevant information about a candidate from web sources. The automation resolves identity, filters out sensitive personal details, and returns a recruiter-safe summary with confidence notes.
 
+## Table of Contents
+
+- [What This Does](#what-this-does)
+- [How It Works](#how-it-works)
+- [Prompt](#prompt)
+
 ## What This Does
 
 **Use when:** A recruiter has a candidate name, resume, LinkedIn profile, email, school, company, location, portfolio, GitHub, blog, or other identifier.
@@ -14,6 +20,20 @@ Find concise, public, professionally relevant information about a candidate from
 - Searches beyond the obvious first result.
 - Avoids sensitive or irrelevant personal information.
 - Flags weak matches instead of treating them as confirmed.
+
+## How It Works
+
+```mermaid
+flowchart LR
+    A["Name, resume,<br/>profile, or identifier"] --> B["Extract candidate<br/>identifiers"]
+    B --> C["Search public<br/>professional sources"]
+    C --> D{"Multiple possible<br/>matches?"}
+    D -- Yes --> E["Ask for a stronger<br/>identifier"]
+    E --> B
+    D -- No --> F["Collect professional<br/>evidence"]
+    F --> G["Remove sensitive<br/>personal details"]
+    G --> H["Return findings<br/>with confidence"]
+```
 
 ## Prompt
 

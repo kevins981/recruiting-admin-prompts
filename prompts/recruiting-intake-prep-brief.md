@@ -2,6 +2,12 @@
 
 Turn a job posting and recruiter context into a concise intake meeting prep brief. The automation helps recruiters calibrate the role, identify the right candidate profile, and ask only the most important intake questions.
 
+## Table of Contents
+
+- [What This Does](#what-this-does)
+- [How It Works](#how-it-works)
+- [Prompt](#prompt)
+
 ## What This Does
 
 **Use when:** A recruiter has a job posting, hiring notes, client context, or compensation context and needs to prepare for an intake meeting.
@@ -13,6 +19,21 @@ Turn a job posting and recruiter context into a concise intake meeting prep brie
 - Separates stated facts from inferences.
 - Translates vague job-posting language into recruiter-operational terms.
 - Only asks clarification questions that materially affect sourcing, screening, pricing, closeability, or execution.
+
+## How It Works
+
+```mermaid
+flowchart LR
+    A["Job posting +<br/>recruiter notes"] --> B["Identify stated<br/>role facts"]
+    B --> C["Infer missing<br/>role signals"]
+    C --> D["Translate requirements<br/>into recruiter terms"]
+    D --> E["Check compensation<br/>against market"]
+    E --> F{"Any search-critical<br/>gaps?"}
+    F -- Yes --> G["Create priority<br/>intake questions"]
+    F -- No --> H["Skip extra<br/>questions"]
+    G --> I["Return intake<br/>prep brief"]
+    H --> I
+```
 
 ## Prompt
 
